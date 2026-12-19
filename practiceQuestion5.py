@@ -198,9 +198,213 @@
 
 
 # 17. Count how many digits a number has using a while loop and // 10.
-n = 4521
-i = 0
-while n > 0:
-    n = n // 10
-    i += 1
-print(i)
+# n = 4521
+# i = 0
+# while n > 0:
+#     n = n // 10
+#     i += 1
+# print(i)
+
+
+#------------------------------------------------------------------------------------------
+
+#! Part 4: break, continue, pass and loop else
+# 18. Print the numbers from 1 to 20, but skip every multiple of 3 using continue.
+# for i in range(1, 21):
+#     if i % 3 == 0:
+#         continue
+#     print(i)
+
+# 19. Loop through [4, 8, 15, 16, 23, 42] and stop as soon as you find a number greater than 20, printing it. Use break.
+# my_list = [4, 8, 15, 16, 23, 42]
+# for num in my_list:
+#     if num > 20:
+#         print(num)
+#         break
+
+# 20. Write a loop that checks whether a number is prime, using for ... else. Test it on 2, 9, 17 and 1.
+# num = 0
+# if num <= 1:
+#     print(num,"is not a prime number")
+# else:
+#     for i in range(2, int(num ** 0.5) + 1):
+#         if num % i == 0:
+#             print(num, "is not a prime number")
+#             break
+#     else:
+#         print(num, "is a prime number")
+
+# 21. What does pass do? Write a loop with an if that uses pass for numbers you don't want to handle yet, and explain how it differs from continue.
+# pass is a null statement that does nothing. It is used as a placeholder for future code.
+
+# num = 5
+# for i in range(1, 11): 
+#     if i % 2 == 0:
+#         # pass
+#         print(i) #(pass does nothing, so print still runs)
+# for i in range(1, 11): 
+#     if i % 2 == 0:
+#         continue
+#     print(i) 
+
+# pass does nothing: it only fills a block that can't be empty, and the lines below it still run.
+# continue skips the rest of the current round.
+
+# 22. Predict the output: which of these prints "done"? Why?
+# for i in range(3):
+#     print(i)
+# else:
+#     print("done") 
+
+# for i in range(3):
+#     if i == 1:
+#         break
+# else:
+#     print("done") 
+
+# for-else: the else block runs only if the loop ended without a break.
+# 1st loop: no break, so it prints done.
+# 2nd loop: break at i == 1, so else is skipped and nothing prints.
+
+
+#------------------------------------------------------------------------------------------------------------
+
+#! Part 5: Nested loops and patterns
+# 23. Print this pattern for n = 5
+# *
+# **
+# ***
+# ****
+# *****
+
+# n = 5
+# for i in range(1, n + 1):
+#     for j in range(i):
+#         print("*", end="")
+#     print()
+
+# Outer loop = rows, inner loop = stars in that row.
+# end="" keeps stars on one line; a bare print() ends the row.
+
+# 24. Print the same pattern reversed (5 stars down to 1).
+
+# *****
+# ****
+# ***
+# **
+# *
+# n = 5
+# for i in range(n, 0, -1): #alternatively (1, n + 1)
+#     for j in range(i): #alternatively ( n - i + 1)
+#         print("*", end="")
+#     print()
+
+# 25. Print a number triangle for n = 4:
+# 1
+# 1 2
+# 1 2 3
+# 1 2 3 4
+
+# n = 10
+# for i in range(1, n + 1):
+#     for j in range(1, i + 1):
+#         print(j, end=" ")
+#     print()
+# Outer loop = row number i; inner loop prints 1..i on one line; bare print() ends the row.
+
+# 26. Print the multiplication tables from 1 to 5 using a nested loop, one table after another.
+
+# num = 5
+# for i in range(1, num + 1):
+#     for j in range(1, 11):
+#         print(i, " * ", j, " = ", i * j)
+#     print("------------------------------")
+
+# Outer loop picks the table (i), inner loop goes through the rows 1-10 (j).
+# Both loop variables must appear in the print, or the table never changes.
+
+
+#----------------------------------------------------------------------------------------
+#! Part 6: Mini programs
+# 27. Sum of digits: take any number and print the sum of its digits using a loop. This is the version of Lecture 1's two-digit exercise that works for any size.
+# num = 123
+# total = 0
+# while num > 0:
+#     digit = num % 10
+#     total += digit
+#     num = num // 10
+
+# print("Sum of digits:", total)
+
+
+# 28. Factorial: take a number and print its factorial using a loop (no math.factorial). What should 0! give?
+# num = int(input("Enter a number: "))
+# fact = 1
+# for i in range(1, num + 1):
+#     fact *= i
+
+# print(fact)
+
+#Mathematically: 0! = 1
+
+# 29. Word frequency, full version: for ["apple", "mango", "apple", "kiwi", "mango", "apple"], print every word with its count. Do it two ways: with set() and count(), and with a dictionary that you build by hand using get().
+
+# fruits = ["apple", "mango", "apple", "kiwi", "mango", "apple"]
+
+# # for fruit in set(fruits):
+# #     print(fruit, fruits.count(fruit))
+
+# #a dictionary by get()
+# counts = {}
+# for fruit in fruits:
+#     counts[fruit] = counts.get(fruit, 0) + 1
+
+# for fruit, count in counts.items():
+#     print(fruit, count)
+
+
+
+
+
+#extra question on method two
+# fruits = ["banana", "apple", "banana", "orange", "apple", "banana"]
+
+# frequency = {}
+
+# for word in fruits:
+#     frequency[word] = frequency.get(word, 0) + 1
+
+# print(frequency)
+
+# for word, count in frequency.items():
+#     print(f"{word}: {count}")
+
+# numbers = [10, 20, 10, 30, 20, 10, 40, 30]
+
+# counts = {}
+# for num in numbers:
+#     counts[num] = counts.get(num, 0) + 1
+
+# for n, count in counts.items():
+#     print(f"{n}: {count}")
+
+#! Why do we use set() in Method 1 but don't need it in Method 2?
+
+#? Because:
+#? - Method 1: We iterate over the original list's unique elements using set(). Without it, the same word would be counted and printed multiple times.
+#? - Method 2: The dictionary automatically maintains one entry per unique key. When the same word appears again, its existing value gets updated instead of creating another entry.
+#? That's the key difference.
+
+# 30. Palindrome and reverse without slicing: take a string and reverse it using a loop (no [::-1]), then print whether it's a palindrome.
+
+strWord = input("Enter a string: ")
+reverse = ""
+for letter in range(len(strWord) - 1, -1, -1):
+    reverse += strWord[letter]
+
+if strWord.lower() == reverse.lower():
+    print("Palindrome")
+else:
+    print("Not a palindrome")
+
+print("Reversed Word: ", reverse)
